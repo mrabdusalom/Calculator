@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulyator</title>
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #eef2f7; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.card { background: #fff; width: 100%; max-width: 440px; padding: 28px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+h1 { font-size: 22px; margin-bottom: 18px; color: #1e293b; text-align: center; }
+label { display: block; font-size: 14px; color: #475569; margin: 12px 0 6px; }
+input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+input:focus, select:focus { outline: none; border-color: #2563eb; }
+button { width: 100%; margin-top: 18px; padding: 12px; background: #2563eb; color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+#natija { margin-top: 18px; padding: 14px; background: #f1f5f9; border-radius: 8px; color: #0f172a; min-height: 48px; line-height: 1.6; }
+.xato { color: #dc2626; font-weight: 600; }
+.ok { color: #16a34a; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 6px 4px; border-bottom: 1px solid #e2e8f0; }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Kalkulyator</h1>
+    <label for="son1">Birinchi son</label>
+    <input type="number" id="son1" placeholder="Masalan: 12">
+    <label for="amal">Amal</label>
+    <select id="amal">
+      <option value="+">+ Qo'shish</option>
+      <option value="-">- Ayirish</option>
+      <option value="*">× Ko'paytirish</option>
+      <option value="/">÷ Bo'lish</option>
+      <option value="%">% Qoldiq</option>
+    </select>
+    <label for="son2">Ikkinchi son</label>
+    <input type="number" id="son2" placeholder="Masalan: 4">
+    <button id="hisobla">Hisoblash</button>
+    <div id="natija"></div>
+  </div>
+  <script>
+function qoshish(a, b) { return a + b; }
+function ayirish(a, b) { return a - b; }
+function kopaytirish(a, b) { return a * b; }
+function bolish(a, b) { return a / b; }
+function qoldiq(a, b) { return a % b; }
+
+function hisobla(a, b, amal) {
+  switch (amal) {
+    case "+": return qoshish(a, b);
+    case "-": return ayirish(a, b);
+    case "*": return kopaytirish(a, b);
+    case "/":
+      if (b === 0) return "Nolga bo'lish mumkin emas!";
+      return bolish(a, b);
+    case "%":
+      if (b === 0) return "Nolga bo'lish mumkin emas!";
+      return qoldiq(a, b);
+    default: return "Noma'lum amal!";
+  }
+}
+
+document.getElementById("hisobla").addEventListener("click", function () {
+  const s1 = document.getElementById("son1").value;
+  const s2 = document.getElementById("son2").value;
+  const amal = document.getElementById("amal").value;
+  const natija = document.getElementById("natija");
+
+  if (s1 === "" || s2 === "") {
+    natija.innerHTML = '<span class="xato">Ikkala sonni ham kiriting!</span>';
+    return;
+  }
+  const a = Number(s1), b = Number(s2);
+  const r = hisobla(a, b, amal);
+
+  if (typeof r === "string") {
+    natija.innerHTML = '<span class="xato">' + r + '</span>';
+  } else {
+    natija.innerHTML = a + " " + amal + " " + b + " = <b class='ok'>" + r + "</b>";
+  }
+});
+
+  </script>
+</body>
+</html>
